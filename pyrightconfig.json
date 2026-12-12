@@ -1,0 +1,10 @@
+{
+    "venvPath": ".",
+    "venv": "nn-env",
+    "typeCheckingMode": "basic",
+    "include": ["Practice", "Projects"],
+    "exclude": [
+        "nn-env",
+        "**/__pycache__"
+    ]
+}
