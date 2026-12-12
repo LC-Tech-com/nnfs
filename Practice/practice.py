@@ -180,3 +180,13 @@ activation1.forward(layer1.n_ouput)
 
 # print("-After ReLU activation-")
 # print(activation1.output)
+
+import math
+
+e = math.e 
+inputs = np.array(X)
+outputs = []
+# E = 2.71828282846
+
+for output in inputs:
+    output.append(inputs)
