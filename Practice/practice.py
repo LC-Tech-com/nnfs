@@ -139,29 +139,29 @@ creating Object
 Activation Functions
 
 """
-from nnfs.datasets import spiral_data
-import numpy as np
-import matplotlib.pyplot as plt
-import os
-np.random.seed(0)
-
-filePath = "/home/lctech/Dev/Brain_Tumer_ioAI/Resized data/"
-dataPath = os.path.join(filePath, "resized_ioUS_images.npy")
-
-loadData = np.load(dataPath)
-reshapeData = loadData.reshape(loadData.shape[0], -1 )
-
-X = reshapeData
-
-class Layer_Dense:
-        def __init__(self, n_inputs, n_neurons):
-            self.weight = 0.0008*np.random.randn(n_inputs,n_neurons)
-            self.biases = np.zeros((1, n_neurons))
-        def forward(self, inputs):
-            self.n_ouput = np.dot(inputs, self.weight) + self.biases
-class Activation_ReLU:
-    def forward(self, inputs):
-        self.output = np.maximum(0, inputs)
+# from nnfs.datasets import spiral_data
+# import numpy as np
+# import matplotlib.pyplot as plt
+# import os
+# np.random.seed(0)
+#
+# filePath = "/home/lctech/Dev/Brain_Tumer_ioAI/Resized data/"
+# dataPath = os.path.join(filePath, "resized_ioUS_images.npy")
+#
+# loadData = np.load(dataPath)
+# reshapeData = loadData.reshape(loadData.shape[0], -1 )
+#
+# X = reshapeData
+#
+# class Layer_Dense:
+#         def __init__(self, n_inputs, n_neurons):
+#             self.weight = 0.0008*np.random.randn(n_inputs,n_neurons)
+#             self.biases = np.zeros((1, n_neurons))
+#         def forward(self, inputs):
+#             self.n_ouput = np.dot(inputs, self.weight) + self.biases
+# class Activation_ReLU:
+#     def forward(self, inputs):
+#         self.output = np.maximum(0, inputs)
         # output = []
         # for i in inputs:
         #     if i >= 0:
@@ -170,23 +170,36 @@ class Activation_ReLU:
         #         output.append(0)
 
 
-layer1 = Layer_Dense(262144, 5)
-activation1 = Activation_ReLU()
-#print("-Before ReLU activation-")
-#print(layer1.n_ouput)
-
-layer1.forward(X)
-activation1.forward(layer1.n_ouput)
-
+# layer1 = Layer_Dense(262144, 5)
+# activation1 = Activation_ReLU()
+# #print("-Before ReLU activation-")
+# #print(layer1.n_ouput)
+#
+# layer1.forward(X)
+# activation1.forward(layer1.n_ouput)
+#
 # print("-After ReLU activation-")
 # print(activation1.output)
 
+"""
+Exponential Function 
+
+"""
+import numpy as np 
 import math
 
+x = [[-1, 0.2, -5, 2],
+     [-10, 4, 1, -0.3]
+]
 e = math.e 
-inputs = np.array(X)
-outputs = []
+X = np.array(x)
+inputs = X.reshape(X.shape[0], -1)
 # E = 2.71828282846
 
+outputs = []
 for output in inputs:
-    output.append(inputs)
+    outputs.append(e**output)
+
+print(outputs)
+
+
